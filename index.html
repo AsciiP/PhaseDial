@@ -22,223 +22,27 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Noto+Serif+SC:wght@200..900&family=Rock+Salt&display=swap"
         rel="stylesheet">
-
-    <style>
-        body {
-            overflow-x: hidden;
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background: #000;
-            margin: 0;
-        }
-
-        .bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background-size: cover;
-            background-position: center;
-            z-index: -1;
-            transition: opacity;
-        }
-
-        .timeline {
-            left: 16px;
-            position: relative;
-            max-width: 700px;
-            margin: 40px auto;
-            padding: 20px 0;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 2px;
-            height: 100%;
-            background: #fff;
-        }
-
-        .timeline-event {
-            position: relative;
-            width: 100%;
-            padding: 20px 0 20px 60px;
-            box-sizing: border-box;
-            text-align: left;
-            min-width: 340px;
-        }
-
-        .content,
-        .content-extra {
-            background: #fff;
-            padding: 15px 25px;
-            display: inline-block;
-            width: 80%;
-        }
-
-        .time-major {
-            font-family: 'Bodoni Moda', serif;
-            font-weight: 600;
-            font-size: 3.5rem;
-            color: #fff;
-            margin: 120px 0 12px 0;
-        }
-
-        .time-minor {
-            font-family: 'Bodoni Moda', serif;
-            font-weight: 400;
-            font-style: italic;
-            font-size: 3rem;
-            color: #fff;
-            margin: 120px 0 12px 0;
-        }
-
-        .time-extra {
-            font-family: 'Rock Salt', sans-serif;
-            font-weight: 300;
-            font-size: 2rem;
-            color: #fff;
-            margin: 120px 0 12px 0;
-        }
-
-        @media (max-width: 600px) {
-            .timeline {
-                padding: 6px 0;
-                max-width: 90vw;
-            }
-
-            .timeline-event {
-                padding: 12px 0 12px 18px;
-                min-width: 0;
-            }
-
-            .pconly {
-                display: none !important;
-            }
-
-            .warplink {
-                display: block !important;
-            }
-        }
-
-        .picture {
-            width: 100%;
-            max-width: 100vw;
-            height: auto;
-        }
-
-        .warplink {
-            display: none;
-            font-family: "Noto Serif SC", serif;
-            text-align: center;
-            font-size: 1rem;
-            color: #595959;
-            margin: 10px 0;
-        }
-
-        .pconly {
-            display: block;
-        }
-
-        .title-logo {
-            display: block;
-            width: 90%;
-            height: auto;
-            margin: 100px auto 16px auto;
-            mix-blend-mode: difference;
-        }
-
-        .divider {
-            width: 150px;
-            height: 1px;
-            background: #e0e0e0;
-            margin: 48px auto 16px auto;
-            mix-blend-mode: difference;
-        }
-
-        .subtitle {
-            font-family: "Noto Serif SC", serif;
-            text-align: center;
-            font-size: 1.2rem;
-            color: #dedede;
-            margin-bottom: 32px;
-            mix-blend-mode: difference;
-        }
-
-        .author,
-        .comment {
-            font-family: "Noto Serif SC", serif;
-            text-align: center;
-            font-size: 1rem;
-            color: #595959;
-            margin: 10px 0;
-        }
-
-        .status {
-            font-family: "Noto Serif SC", serif;
-            text-align: center;
-            font-size: 1rem;
-            color: #fff;
-            margin: 30px;
-            background: #949494;
-            padding: 8px 0;
-            font-weight: bold;
-        }
-
-        .finish {
-            font-family: "Bodoni Moda", serif;
-            font-style: italic;
-            font-weight: 600;
-            font-size: 3.5rem;
-            color: #fff;
-            text-align: center;
-            padding: 50vh 0;
-        }
-    </style>
+    <link rel="stylesheet" href="assets/styles.css">
 </head>
 
 <body>
-    <script>
-        const phaseImages = Array.from({ length: 13 }, (_, i) => `assets/phases/${(906 + i * 100).toString().padStart(4, '0')}.jpg`);
-        const sectionHeight = 220;
-        const bgs = phaseImages.map(src => {
-            const div = document.createElement("div");
-            div.className = "bg";
-            div.style.backgroundImage = `url(${src})`;
-            document.body.appendChild(div);
-            return div;
-        });
-        window.addEventListener("scroll", () => {
-            const scrollY = window.scrollY;
-            const vh = window.innerHeight;
-            const sectionPx = vh * sectionHeight / 100;
-            const index = Math.floor(scrollY / sectionPx);
-            const progress = (scrollY % sectionPx) / sectionPx;
-            bgs.forEach(bg => bg.style.opacity = 0);
-            if (bgs[index]) bgs[index].style.opacity = 1 - progress;
-            if (bgs[index + 1]) bgs[index + 1].style.opacity = progress;
-        });
-    </script>
-
     <img class="title-logo" src="assets/pdLogo.gif" alt="月相時計 ゲッソウトケイ">
     <div class="subtitle">r-906 投稿企划</div>
     <div class="divider"></div>
     <div class="timeline">
         <div class="timeline-event">
 
-            <iframe class="pconly" frameborder="no" border="0" marginwidth="0" marginheight="0" width=320 height=460
+            <iframe class="pconly music-frame" frameborder="no" border="0" marginwidth="0" marginheight="0" width="320" height="460"
                 src="https://music.163.com/outchain/player?type=0&id=14251381297&auto=0&height=460"
-                style="margin-top: 120px;"></iframe>
+                title="网易云音乐歌单播放器"></iframe>
 
             <div id="0006" class="time-minor">00:06</div>
             <div class="content">
-                <div style="position: relative; width: 100%; padding-top: 56.25%;">
+                <div class="media-frame">
                     <iframe
                         src="//player.bilibili.com/player.html?isOutside=true&aid=115123242992070&bvid=BV1jda3z4EAa&cid=32073648337&p=1&mute=1"
                         scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"
-                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+                        title="00:06 投稿视频">
                     </iframe>
                 </div>
                 <a class="warplink" href="https://www.bilibili.com/video/BV1jda3z4EAa" target="_blank">跳转到视频详情页面</a>
@@ -297,11 +101,11 @@
 
             <div id="0706" class="time-minor">07:06</div>
             <div class="content">
-                <div style="position: relative; width: 100%; padding-top: 56.25%;">
+                <div class="media-frame">
                     <iframe
                         src="//player.bilibili.com/player.html?isOutside=true&aid=115152955382575&bvid=BV1JmaazpEHp&cid=32185779199&p=1&autoplay=0&mute=0"
                         scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"
-                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+                        title="07:06 投稿视频">
                     </iframe>
                 </div>
                 <a class="warplink" href="https://www.bilibili.com/video/BV1JmaazpEHp" target="_blank">跳转到视频详情页面</a>
@@ -316,9 +120,9 @@
                 <div class="author">@糖鱼</div>
             </div>
 
-            <iframe class="pconly" frameborder="no" border="0" marginwidth="0" marginheight="0" width=320 height=460
+            <iframe class="pconly music-frame late" frameborder="no" border="0" marginwidth="0" marginheight="0" width="320" height="460"
                 src="//music.163.com/outchain/player?type=0&id=14251705532&auto=0&height=460"
-                style="margin-top: 140px;"></iframe>
+                title="网易云音乐歌单播放器"></iframe>
 
             <div id="0906" class="time-major">09:06</div>
             <div class="content">
@@ -330,11 +134,11 @@
 
             <div id="1006" class="time-major">10:06</div>
             <div class="content">
-                <div style="position: relative; width: 100%; padding-top: 56.25%;">
+                <div class="media-frame">
                     <iframe
                         src="//player.bilibili.com/player.html?isOutside=true&aid=115116397829715&bvid=BV1jMhvzXE41&cid=32040288365&p=1&autoplay=0&mute=0"
                         scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"
-                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+                        title="10:06 投稿视频"></iframe>
                 </div>
                 <a class="warplink" href="https://www.bilibili.com/video/BV1jMhvzXE41" target="_blank">跳转到视频详情页面</a>
                 <div class="author">@南绮</div>
@@ -369,11 +173,11 @@
 
             <div id="1206" class="time-major">12:06</div>
             <div class="content">
-                <div style="position: relative; width: 100%; padding-top: 56.25%;">
+                <div class="media-frame">
                     <iframe
                         src="//player.bilibili.com/player.html?isOutside=true&aid=115155371298345&bvid=BV1RzavzsEJj&cid=32194824351&p=1&autoplay=0&mute=0"
                         scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"
-                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+                        title="12:06 投稿视频"></iframe>
                 </div>
                 <a class="warplink" href="https://www.bilibili.com/video/BV1RzavzsEJj" target="_blank">跳转到视频详情页面</a>
                 <div class="author">@AsciiP</div>
@@ -383,11 +187,11 @@
             <div class="content">
                 <div class="comment">（可左右滑动）</div>
                 <a href="http://xhslink.com/m/4zHhXaJCAc6" target="_blank">
-                    <div style="overflow-x: auto; white-space: nowrap;">
-                        <img class="picture" src="assets/13061.jpg" alt="13:06-1" style="display: inline-block;">
-                        <img class="picture" src="assets/13062.jpg" alt="13:06-2" style="display: inline-block;">
-                        <img class="picture" src="assets/13063.jpg" alt="13:06-3" style="display: inline-block;">
-                        <img class="picture" src="assets/13064.jpg" alt="13:06-4" style="display: inline-block;">
+                    <div class="h-scroll">
+                        <img class="picture" src="assets/13061.jpg" alt="13:06-1">
+                        <img class="picture" src="assets/13062.jpg" alt="13:06-2">
+                        <img class="picture" src="assets/13063.jpg" alt="13:06-3">
+                        <img class="picture" src="assets/13064.jpg" alt="13:06-4">
                     </div>
                 </a>
                 <div class="author">@樽酹</div>
@@ -395,11 +199,11 @@
 
             <div id="1406" class="time-major">14:06</div>
             <div class="content">
-                <div style="position: relative; width: 100%; padding-top: 56.25%;">
+                <div class="media-frame">
                     <iframe
                         src="//player.bilibili.com/player.html?isOutside=true&aid=115071384552823&bvid=BV18Xe4zhEFZ&cid=31867668129&p=1&autoplay=0&mute=0"
                         scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"
-                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+                        title="14:06 投稿视频"></iframe>
 
                 </div>
                 <a class="warplink" href="https://www.bilibili.com/video/BV18Xe4zhEFZ" target="_blank">跳转到视频详情页面</a>
@@ -410,9 +214,9 @@
             <div class="content">
                 <div class="comment">（可左右滑动）</div>
                 <a href="https://zhaochuo04494.lofter.com/post/31bfd308_2bf800e27" target="_blank">
-                    <div style="overflow-x: auto; white-space: nowrap;">
-                        <img class="picture" src="assets/15061.jpg" alt="15:06-1" style="display: inline-block;">
-                        <img class="picture" src="assets/15062.jpg" alt="15:06-2" style="display: inline-block;">
+                    <div class="h-scroll">
+                        <img class="picture" src="assets/15061.jpg" alt="15:06-1">
+                        <img class="picture" src="assets/15062.jpg" alt="15:06-2">
                     </div>
                 </a>
                 <div class="author">@ca</div>
@@ -420,11 +224,11 @@
 
             <div id="1606" class="time-major">16:06</div>
             <div class="content">
-                <div style="position: relative; width: 100%; padding-top: 56.25%;">
+                <div class="media-frame">
                     <iframe
                         src="//player.bilibili.com/player.html?isOutside=true&aid=115116230057746&bvid=BV1K8hvzBE8T&cid=32045336623&p=1&autoplay=0&mute=0"
                         scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"
-                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+                        title="16:06 投稿视频">
                     </iframe>
                 </div>
                 <a class="warplink" href="https://www.bilibili.com/video/BV1K8hvzBE8T" target="_blank">跳转到视频详情页面</a>
@@ -442,34 +246,32 @@
             <!-- !! This is GOAT absolutely !!-->
             <div id="1806" class="time-major">18:06</div>
             <div class="content">
-                <div style="position: relative; width: 100%; padding-top: 56.25%;">
-                    <iframe
-                        src="//player.bilibili.com/player.html?isOutside=true&aid=115156780654484&bvid=BV1tVYTzYEND&cid=32202099318&p=1&autoplay=0&mute=0"
-                        scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"
-                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
-                    </iframe>
+                <div class="media-frame">
+                    <video controls preload="metadata" playsinline title="18:06 投稿视频">
+                        <source src="assets/1806.webm" type="video/webm">
+                        您的浏览器不支持 video 标签。
+                    </video>
                 </div>
-                <a class="warplink" href="https://www.bilibili.com/video/BV1tVYTzYEND" target="_blank">跳转到视频详情页面</a>
                 <div class="author">@清苔</div>
             </div>
 
             <div id="1906" class="time-major">19:06</div>
             <div class="content">
                 <div class="status">
-                    <div style="display: flex; align-items: center; justify-content: center;">
-                        <img src="assets/happy.gif" alt="Oops" style="width: 64px; height: auto">
-                        <span style="color: #fff; font-size: 1rem;">这里是月亮的背面</span>
+                    <div class="status-row">
+                        <img class="status-icon" src="assets/happy.gif" alt="Oops">
+                        <span class="status-text">这里是月亮的背面</span>
                     </div>
                 </div>
             </div>
 
             <div id="2006" class="time-major">20:06</div>
             <div class="content">
-                <div style="position: relative; width: 100%; padding-top: 56.25%;">
+                <div class="media-frame">
                     <iframe
                         src="//player.bilibili.com/player.html?isOutside=true&aid=115103865245707&bvid=BV1qpeDzuE49&cid=31988712808&p=1&autoplay=0&mute=0"
                         scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"
-                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+                        title="20:06 投稿视频"></iframe>
                 </div>
                 <a class="warplink" href="https://www.bilibili.com/video/BV1qpeDzuE49" target="_blank">跳转到视频详情页面</a>
                 <div class="author">@叉烧</div>
